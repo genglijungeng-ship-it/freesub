@@ -1,7 +1,9 @@
 name: Update Subscriptions
 
 on:
-  workflow_dispatch:  # 仅保留手动触发按钮
+  schedule:
+    - cron: '23 */6 * * *'  # 每 6 小时自动跑一轮
+  workflow_dispatch:  # 手动触发按钮保留
 
 jobs:
   build:
