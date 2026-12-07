@@ -5,22 +5,24 @@
   "outbounds": [
     {
       "type": "vless",
-      "tag": "🇮🇶 IQ 01 - xiaohe",
-      "server": "arcturus.yokkastars.com",
-      "server_port": 40443,
-      "uuid": "bb0f1ed0-0298-40a1-adb1-1f5d6ab33d54",
-      "flow": "xtls-rprx-vision",
+      "tag": "🇨🇦 加拿大 (Canada) 01 (家宽) - geng",
+      "server": "184.107.141.234",
+      "server_port": 443,
+      "uuid": "bf4d05cd-d7b3-44c5-96d2-7588d771f6ec",
       "tls": {
         "enabled": true,
-        "server_name": "deepl.com",
+        "server_name": "wallweb-bf4d-web-9d1f46e9.hosted.cumin.dev",
+        "insecure": false,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "w4AYHvQnQS6olDqoG9ptLOtgehaWOsv9HQhDax5bLA4",
-          "short_id": "db46e2946fc466fd"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/vless",
+        "headers": {
+          "Host": "wallweb-bf4d-web-9d1f46e9.hosted.cumin.dev"
         }
       }
     },
@@ -29,14 +31,14 @@
       "tag": "select",
       "outbounds": [
         "auto",
-        "🇮🇶 IQ 01 - xiaohe"
+        "🇨🇦 加拿大 (Canada) 01 (家宽) - geng"
       ]
     },
     {
       "type": "urltest",
       "tag": "auto",
       "outbounds": [
-        "🇮🇶 IQ 01 - xiaohe"
+        "🇨🇦 加拿大 (Canada) 01 (家宽) - geng"
       ],
       "url": "https://www.gstatic.com/generate_204"
     },
