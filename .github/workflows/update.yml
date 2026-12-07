@@ -34,6 +34,11 @@ jobs:
           # 便于 ip-api 等识别限速; GitHub runner 出口为美国 Azure
           PYTHONUNBUFFERED: '1'
 
+      - name: Generate FlClash configs (total/TW/HK/residential)
+        continue-on-error: true
+        run: |
+          python scripts/make_flclash.py
+
       - name: Upload test artifacts (调试用, 7天保留)
         uses: actions/upload-artifact@v4
         if: always()
@@ -65,7 +70,7 @@ jobs:
           for f in v2ray.txt clash.yaml singbox.json residential.txt residential-clash.yaml residential-singbox.json; do
             p "output/$f"
           done
-          find output/residential-by-country output/by-country -type f 2>/dev/null | while read -r f; do
+          find output/residential-by-country output/by-country output/flclash -type f 2>/dev/null | while read -r f; do
             p "$f"; sleep 0.2
           done
           echo "[+] jsDelivr CDN purge done (after push)"
